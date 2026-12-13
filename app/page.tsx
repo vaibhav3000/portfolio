@@ -20,7 +20,7 @@ const jsonLd = {
   jobTitle: SITE.role,
   email: `mailto:${SITE.email}`,
   telephone: SITE.phone,
-  sameAs: [SITE.links.github, SITE.links.linkedin, SITE.links.leetcode],
+  sameAs: [SITE.links.github, SITE.links.linkedin, SITE.links.kaggle, SITE.links.leetcode],
   affiliation: {
     "@type": "CollegeOrUniversity",
     name: "Indian Institute of Science (IISc), Bangalore",

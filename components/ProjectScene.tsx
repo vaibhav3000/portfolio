@@ -41,12 +41,6 @@ export default function ProjectScene({
             className="text-fog-hi transition-colors duration-200 hover:text-acc focus-visible:text-acc"
           >
             {project.name}
-            <span
-              aria-hidden="true"
-              className="ml-2 inline-block align-middle text-[0.6em] text-acc/80"
-            >
-              ↗
-            </span>
           </a>
         </h3>
         <p
@@ -88,67 +82,80 @@ export default function ProjectScene({
         </p>
 
         <div
-          className="mt-8 flex flex-wrap items-center gap-6"
+          className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3"
           data-reveal
           style={{ "--rd": "320ms" } as React.CSSProperties}
         >
-          <Link href={`/projects/${project.id}/`} className="btn-ghost" data-magnetic>
-            Explore case study
-            <span aria-hidden="true">→</span>
+          <Link href={`/projects/${project.id}/`} className="btn-ghost btn-sm" data-magnetic>
+            Case study
           </Link>
           <a
             href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-quiet"
+            className="link-quiet text-[13px]"
           >
             Live demo
-            <span aria-hidden="true" className="text-[11px]">
-              ↗
-            </span>
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a
             href={project.repo}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-quiet text-[13px] text-fog-mid"
+            className="link-quiet text-[13px]"
           >
             GitHub
-            <span aria-hidden="true" className="text-[11px]">↗</span>
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a
             href={project.report}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-quiet"
+            className="link-quiet text-[13px]"
           >
-            Technical report
-            <span aria-hidden="true" className="text-[11px]">
-              ↗
-            </span>
+            Report (PDF)
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
+        </div>
+      </div>
+
+      <div
+        className={`scene-viz lg:col-span-7 ${alt ? "lg:order-1" : ""}`}
+        data-reveal
+      >
+        <div
+          id={`viz-${project.id}`}
+          className="rounded-2xl border border-line bg-ink-900/40 p-4 md:p-7"
+        >
+          <Viz detail={detail} />
+        </div>
+        {/* The toggle sits under the diagram it changes. */}
+        <div className="mt-3 flex justify-end">
           <button
             type="button"
             onClick={() => setDetail((v) => !v)}
             aria-expanded={detail}
             aria-controls={`viz-${project.id}`}
-            className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-xs text-fog-mid transition-colors duration-200 hover:border-acc/50 hover:text-fog-hi"
+            className="link-quiet text-[13px] text-fog-mid"
           >
             {detail ? "Hide structure" : "Show structure"}
-            <span aria-hidden="true" className="text-[10px]">
-              {detail ? "−" : "+"}
-            </span>
+            <svg
+              aria-hidden="true"
+              width="10"
+              height="10"
+              viewBox="0 0 10 10"
+              className={`transition-transform duration-200 ${detail ? "rotate-180" : ""}`}
+            >
+              <path
+                d="M2 3.5 5 6.5 8 3.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </button>
-        </div>
-      </div>
-
-      <div
-        id={`viz-${project.id}`}
-        className={`scene-viz lg:col-span-7 ${alt ? "lg:order-1" : ""}`}
-        data-reveal
-      >
-        <div className="rounded-2xl border border-line bg-ink-900/40 p-4 md:p-7">
-          <Viz detail={detail} />
         </div>
       </div>
     </article>

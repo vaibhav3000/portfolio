@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { NAV_LINKS, SITE } from "@/lib/data";
 import { CASE_STUDIES } from "@/lib/caseStudies";
+import ProfileLinks from "@/components/ProfileLinks";
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -320,13 +321,8 @@ export default function Nav() {
           }`}
           style={{ transitionDelay: open ? "360ms" : "0ms" }}
         >
-          <span className="flex items-center gap-5 text-sm">
-            <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" className="text-fog-mid hover:text-fog-hi">
-              GitHub
-            </a>
-            <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" className="text-fog-mid hover:text-fog-hi">
-              LinkedIn
-            </a>
+          <span className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <ProfileLinks className="text-fog-mid hover:text-fog-hi" />
           </span>
           <button
             ref={closeRef}

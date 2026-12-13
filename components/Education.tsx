@@ -60,7 +60,8 @@ export default function Education() {
                 >
                   <span className="text-sm text-fog-hi">{c.name}</span>
                   <span className="text-xs text-fog-low transition-colors group-hover:text-acc">
-                    badge ↗
+                    Credential
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </span>
                 </a>
               </li>

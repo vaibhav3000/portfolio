@@ -178,7 +178,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
               className="link-quiet"
             >
               GitHub repository
-              <span aria-hidden="true" className="text-[11px]">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
           <ul className="mt-6 flex flex-wrap gap-2">
