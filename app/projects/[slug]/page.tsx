@@ -24,14 +24,19 @@ export async function generateMetadata({
   const { slug } = params;
   const study = CASE_STUDIES.find((c) => c.slug === slug);
   if (!study) return {};
+  // The root layout's title template appends "| Vaibhav Mahore".
   const title = `${study.title} - Case Study`;
+  const url = new URL(`${basePath}/projects/${study.slug}/`, siteUrl).toString();
   return {
     title,
     description: study.tagline,
-    alternates: {
-      canonical: new URL(`${basePath}/projects/${study.slug}/`, siteUrl).toString(),
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${title} | Vaibhav Mahore`,
+      description: study.tagline,
+      url,
+      type: "article",
     },
-    openGraph: { title, description: study.tagline, type: "article" },
   };
 }
 

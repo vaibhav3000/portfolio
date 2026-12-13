@@ -13,22 +13,51 @@ import Cursor from "@/components/Cursor";
 import RevealObserver from "@/components/RevealObserver";
 import { SITE } from "@/lib/data";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vaibhav3000.github.io";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const homeUrl = new URL(`${basePath}/`, siteUrl).toString();
+
+const iisc = {
+  "@type": "CollegeOrUniversity",
+  name: "Indian Institute of Science (IISc), Bangalore",
+  url: "https://iisc.ac.in/",
+};
+
+// ProfilePage + Person tells search engines this page is about one person and
+// ties it to the same person's GitHub, LinkedIn, Kaggle and LeetCode profiles.
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: SITE.name,
-  jobTitle: SITE.role,
-  email: `mailto:${SITE.email}`,
-  telephone: SITE.phone,
-  sameAs: [SITE.links.github, SITE.links.linkedin, SITE.links.kaggle, SITE.links.leetcode],
-  affiliation: {
-    "@type": "CollegeOrUniversity",
-    name: "Indian Institute of Science (IISc), Bangalore",
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Bangalore",
-    addressCountry: "IN",
+  "@type": "ProfilePage",
+  url: homeUrl,
+  name: `${SITE.name} | ${SITE.role} Portfolio`,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${homeUrl}#person`,
+    name: SITE.name,
+    givenName: "Vaibhav",
+    familyName: "Mahore",
+    alternateName: "vaibhav3000",
+    url: homeUrl,
+    jobTitle: SITE.role,
+    email: `mailto:${SITE.email}`,
+    telephone: SITE.phone,
+    sameAs: [SITE.links.github, SITE.links.linkedin, SITE.links.kaggle, SITE.links.leetcode],
+    alumniOf: iisc,
+    affiliation: iisc,
+    knowsAbout: [
+      "Machine learning",
+      "Deep learning",
+      "State space models",
+      "Mamba",
+      "LLM evaluation",
+      "Retrieval-augmented generation",
+      "AI agents",
+    ],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Bangalore",
+      addressCountry: "IN",
+    },
   },
 };
 
