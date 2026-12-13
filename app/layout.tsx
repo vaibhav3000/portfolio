@@ -19,15 +19,27 @@ const mono = JetBrains_Mono({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vaibhav3000.github.io";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-const title = "Vaibhav Mahore - AI/ML Engineer";
+// The name comes first in the title and description: people find this site by
+// searching for "Vaibhav Mahore" or "Vaibhav Mahore portfolio".
+const title = "Vaibhav Mahore | AI/ML Engineer Portfolio";
 const description =
-  "AI/ML engineer at IISc Bangalore. Efficient sequence models (S4 → Mamba-3), " +
-  "LLM evaluation infrastructure, and verifiable tool-using AI agents.";
+  "Vaibhav Mahore, AI/ML engineer at IISc Bangalore. Efficient sequence models " +
+  "(S4 → Mamba-3), LLM evaluation infrastructure, and verifiable tool-using AI agents.";
+const homeUrl = new URL(`${basePath}/`, siteUrl).toString();
+
+// Ownership tokens from Google Search Console and Bing Webmaster Tools. They are
+// public by design; an empty string leaves the tag out.
+const googleSiteVerification = "";
+const bingSiteVerification = "";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title,
+  title: { default: title, template: "%s | Vaibhav Mahore" },
   description,
+  verification: {
+    ...(googleSiteVerification ? { google: googleSiteVerification } : {}),
+    ...(bingSiteVerification ? { other: { "msvalidate.01": bingSiteVerification } } : {}),
+  },
   authors: [{ name: "Vaibhav Mahore" }],
   keywords: [
     "Vaibhav Mahore",
@@ -38,10 +50,11 @@ export const metadata: Metadata = {
     "LLM Evaluation",
     "IISc Bangalore",
   ],
-  alternates: { canonical: new URL(`${basePath}/`, siteUrl).toString() },
+  alternates: { canonical: homeUrl },
   openGraph: {
     title,
     description,
+    url: homeUrl,
     type: "website",
     locale: "en_US",
     siteName: "Vaibhav Mahore Portfolio",
