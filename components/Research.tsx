@@ -25,9 +25,7 @@ export default function Research() {
                 {r.href ? (
                   <a href={r.href} target="_blank" rel="noopener noreferrer">
                     {r.title}
-                    <span aria-hidden="true" className="ml-2 text-sm text-fog-low">
-                      ↗
-                    </span>
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : (
                   r.title

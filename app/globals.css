@@ -121,8 +121,14 @@ body {
     @apply inline-flex items-center gap-2.5 rounded-full bg-fog-hi px-6 py-3 text-sm font-medium text-ink-950 transition-all duration-200 hover:opacity-90 hover:shadow-glow;
   }
 
+  /* Outline button. The border uses a theme token so it stays visible in dark mode. */
   .btn-ghost {
-    @apply inline-flex items-center gap-2.5 rounded-full border border-black/25 bg-transparent px-6 py-3 text-sm text-fog-hi transition-all duration-200 hover:border-acc/70 hover:text-black;
+    @apply inline-flex items-center gap-2.5 rounded-full border border-fog-mid/40 bg-transparent px-6 py-3 text-sm text-fog-hi transition-colors duration-200 hover:border-acc hover:text-acc;
+  }
+
+  /* Compact size for buttons that sit in a row of text links. */
+  .btn-sm {
+    @apply px-4 py-2 text-[13px];
   }
 
   /* Quiet text link with sliding underline (Lusion-style CTA voice) */

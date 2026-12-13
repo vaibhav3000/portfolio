@@ -113,9 +113,8 @@ export default function InteractiveLab() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-5">
-              <Link href={`/projects/${study.slug}/`} className="btn-ghost" data-magnetic>
-                Explore full case study
-                <span aria-hidden="true">→</span>
+              <Link href={`/projects/${study.slug}/`} className="btn-ghost btn-sm" data-magnetic>
+                Case study
               </Link>
               <a
                 href={study.repo}
@@ -124,7 +123,7 @@ export default function InteractiveLab() {
                 className="link-quiet text-[13px] text-fog-mid"
               >
                 GitHub
-                <span aria-hidden="true" className="text-[11px]">↗</span>
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
           </div>

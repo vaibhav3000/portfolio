@@ -1,5 +1,6 @@
 import HeroField from "@/components/HeroField";
 import HeroFieldFallback from "@/components/HeroFieldFallback";
+import ProfileLinks from "@/components/ProfileLinks";
 import { SITE } from "@/lib/data";
 
 export default function Hero() {
@@ -51,10 +52,7 @@ export default function Hero() {
           style={{ "--rd": "360ms" } as React.CSSProperties}
         >
           <a href="#projects" className="btn-primary" data-magnetic>
-            View Projects
-            <span aria-hidden="true" className="text-base leading-none">
-              ↓
-            </span>
+            Projects
           </a>
           <a
             href={SITE.links.resume}
@@ -62,37 +60,17 @@ export default function Hero() {
             rel="noopener noreferrer"
             className="btn-ghost" data-magnetic
           >
-            View Resume
+            Resume (PDF)
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
 
         <div
-          className="mt-9 flex items-center gap-7"
+          className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3"
           data-reveal
           style={{ "--rd": "460ms" } as React.CSSProperties}
         >
-          <a
-            href={SITE.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-quiet text-[13px] text-fog-mid"
-          >
-            GitHub
-            <span aria-hidden="true" className="text-[11px]">
-              ↗
-            </span>
-          </a>
-          <a
-            href={SITE.links.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-quiet text-[13px] text-fog-mid"
-          >
-            LinkedIn
-            <span aria-hidden="true" className="text-[11px]">
-              ↗
-            </span>
-          </a>
+          <ProfileLinks className="link-quiet text-[13px] text-fog-mid" />
         </div>
 
         <p

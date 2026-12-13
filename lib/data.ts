@@ -8,6 +8,7 @@ export const SITE = {
   links: {
     github: "https://github.com/vaibhav3000",
     linkedin: "https://www.linkedin.com/in/vaibhav-mahore/",
+    kaggle: "https://www.kaggle.com/vaibhavmahore",
     leetcode: "https://leetcode.com/u/NINJA3000",
     resume: "resume.pdf",
   },

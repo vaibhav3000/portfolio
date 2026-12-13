@@ -1,3 +1,4 @@
+import ProfileLinks from "@/components/ProfileLinks";
 import { SITE } from "@/lib/data";
 
 /** Closing scene: the visual resolves to calm; type and links carry it. */
@@ -37,9 +38,6 @@ export default function Contact() {
             style={{ "--rd": "200ms" } as React.CSSProperties}
           >
             {SITE.email}
-            <span aria-hidden="true" className="text-base">
-              ↗
-            </span>
           </a>
 
           <div
@@ -47,38 +45,15 @@ export default function Contact() {
             data-reveal
             style={{ "--rd": "300ms" } as React.CSSProperties}
           >
-            <a
-              href={SITE.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-quiet"
-            >
-              GitHub
-              <span aria-hidden="true" className="text-[11px]">
-                ↗
-              </span>
-            </a>
-            <a
-              href={SITE.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-quiet"
-            >
-              LinkedIn
-              <span aria-hidden="true" className="text-[11px]">
-                ↗
-              </span>
-            </a>
+            <ProfileLinks />
             <a
               href={SITE.links.resume}
               target="_blank"
               rel="noopener noreferrer"
               className="link-quiet"
             >
-              Resume
-              <span aria-hidden="true" className="text-[11px]">
-                ↗
-              </span>
+              Resume (PDF)
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <a href={SITE.phoneHref} className="link-quiet">
               {SITE.phone}
@@ -100,23 +75,8 @@ export default function Contact() {
             </span>
             Bangalore, India
           </p>
-          <div className="flex items-center gap-7 text-sm">
-            <a
-              href={SITE.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-fog-low transition-colors hover:text-fog-hi"
-            >
-              GitHub
-            </a>
-            <a
-              href={SITE.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-fog-low transition-colors hover:text-fog-hi"
-            >
-              LinkedIn
-            </a>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm">
+            <ProfileLinks className="text-fog-low transition-colors hover:text-fog-hi" />
             <a
               href={`mailto:${SITE.email}`}
               className="text-fog-low transition-colors hover:text-fog-hi"
