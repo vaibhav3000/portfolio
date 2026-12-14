@@ -29,7 +29,7 @@ const homeUrl = new URL(`${basePath}/`, siteUrl).toString();
 
 // Ownership tokens from Google Search Console and Bing Webmaster Tools. They are
 // public by design; an empty string leaves the tag out.
-const googleSiteVerification = "";
+const googleSiteVerification = "mIXxBQddYOuTneeR5vreo4EPtfjyD3p2cjq8CeO6UwQ";
 const bingSiteVerification = "";
 
 export const metadata: Metadata = {
