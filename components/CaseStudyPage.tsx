@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CaseStudy } from "@/lib/caseStudies";
 import { CASE_STUDIES } from "@/lib/caseStudies";
+import { PROJECTS } from "@/lib/data";
 import LabAgent from "@/components/lab/LabAgent";
 import LabAire from "@/components/lab/LabAire";
 import LabMamba from "@/components/lab/LabMamba";
@@ -15,6 +16,17 @@ const LABS: Record<string, () => JSX.Element> = {
   aire: LabAire,
   "repo-engineer": LabAgent,
 };
+
+// Resume project names link here, so the header offers every way to check the
+// work: the hands-on demo, the code and the written report.
+function headerLinks(study: CaseStudy): { label: string; href: string }[] {
+  const project = PROJECTS.find((p) => p.id === study.slug);
+  return [
+    ...(project ? [{ label: "Live demo", href: project.demo }] : []),
+    { label: "GitHub repository", href: study.repo },
+    ...(project ? [{ label: "Report (PDF)", href: project.report }] : []),
+  ];
+}
 
 export function CaseLab({ slug }: { slug: string }) {
   const Lab = LABS[slug];
@@ -171,15 +183,18 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2.5 text-[13px] text-fog-mid">
             <span>{study.period}</span>
             <span>{study.role}</span>
-            <a
-              href={study.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-quiet"
-            >
-              GitHub repository
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            {headerLinks(study).map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-quiet"
+              >
+                {label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))}
           </div>
           <ul className="mt-6 flex flex-wrap gap-2">
             {study.stack.map((s) => (

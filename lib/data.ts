@@ -10,7 +10,8 @@ export const SITE = {
     linkedin: "https://www.linkedin.com/in/vaibhav-mahore/",
     kaggle: "https://www.kaggle.com/vaibhavmahore",
     leetcode: "https://leetcode.com/u/NINJA3000",
-    resume: "resume.pdf",
+    // Root-relative with the base path, so it also resolves from /projects/<slug>/.
+    resume: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/resume.pdf`,
   },
 } as const;
 
