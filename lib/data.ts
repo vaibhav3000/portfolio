@@ -12,6 +12,8 @@ export const SITE = {
     leetcode: "https://leetcode.com/u/NINJA3000",
     // Root-relative with the base path, so it also resolves from /projects/<slug>/.
     resume: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/resume.pdf`,
+    // Narrated 2-minute tour of this site, hosted on Google Drive (anyone with the link).
+    videoTour: "https://drive.google.com/file/d/1Mx6Uktt-Thvfc62WL5qiXkfeVKhNpDmC/view",
   },
 } as const;
 
@@ -80,6 +82,9 @@ export type Project = {
   repo: string;
   demo: string;
   report: string;
+  /** Narrated walkthrough of the repository on Google Drive. */
+  video: string;
+  videoLength: string;
   visual: "mamba" | "aire" | "agent";
 };
 
@@ -106,6 +111,8 @@ export const PROJECTS: Project[] = [
     repo: "https://github.com/vaibhav3000/s4-to-mamba",
     demo: "https://vaibhav3000.github.io/s4-to-mamba/",
     report: "https://github.com/vaibhav3000/s4-to-mamba/blob/main/reports/Efficient_Sequence_Modeling_S4_to_Mamba3.pdf",
+    video: "https://drive.google.com/file/d/1jTAIyfpjOhw1K0AA_XK4AwJ3B-jnJtXH/view",
+    videoLength: "3 min",
     visual: "mamba",
   },
   {
@@ -130,6 +137,8 @@ export const PROJECTS: Project[] = [
     repo: "https://github.com/vaibhav3000/aire",
     demo: "https://vaibhav3000.github.io/aire/",
     report: "https://github.com/vaibhav3000/aire/blob/main/reports/AIRE_AI_Reliability_Evaluation_Engine.pdf",
+    video: "https://drive.google.com/file/d/1HtkbD38JdoEA98i6AAVmx1M8eH1U4nm0/view",
+    videoLength: "3 min",
     visual: "aire",
   },
   {
@@ -154,6 +163,8 @@ export const PROJECTS: Project[] = [
     repo: "https://github.com/vaibhav3000/repo-engineer",
     demo: "https://vaibhav3000.github.io/repo-engineer/",
     report: "https://github.com/vaibhav3000/repo-engineer/blob/main/reports/Autonomous_Repository_Engineer.pdf",
+    video: "https://drive.google.com/file/d/1xmSsRCnSqv0Q6CRmFnq1g2w-qhZCssK9/view",
+    videoLength: "3 min",
     visual: "agent",
   },
 ];

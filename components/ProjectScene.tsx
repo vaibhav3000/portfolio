@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { Project } from "@/lib/data";
 import { AireViz, AgentViz, MambaViz } from "@/components/projectViz";
+import { PlayIcon } from "@/components/VideoLinks";
 
 const VIZ = { mamba: MambaViz, aire: AireViz, agent: AgentViz } as const;
 
@@ -89,6 +90,16 @@ export default function ProjectScene({
           <Link href={`/projects/${project.id}/`} className="btn-ghost btn-sm" data-magnetic>
             Case study
           </Link>
+          <a
+            href={project.video}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-quiet inline-flex items-center gap-2 text-[13px]"
+          >
+            <PlayIcon className="text-acc" />
+            Video ({project.videoLength})
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
           <a
             href={project.demo}
             target="_blank"
