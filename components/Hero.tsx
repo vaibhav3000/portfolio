@@ -1,6 +1,7 @@
 import HeroField from "@/components/HeroField";
 import HeroFieldFallback from "@/components/HeroFieldFallback";
 import ProfileLinks from "@/components/ProfileLinks";
+import VideoLinks from "@/components/VideoLinks";
 import { SITE } from "@/lib/data";
 
 export default function Hero() {
@@ -66,7 +67,15 @@ export default function Hero() {
         </div>
 
         <div
-          className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3"
+          className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3"
+          data-reveal
+          style={{ "--rd": "420ms" } as React.CSSProperties}
+        >
+          <VideoLinks />
+        </div>
+
+        <div
+          className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3"
           data-reveal
           style={{ "--rd": "460ms" } as React.CSSProperties}
         >

@@ -22,6 +22,7 @@ const LABS: Record<string, () => JSX.Element> = {
 function headerLinks(study: CaseStudy): { label: string; href: string }[] {
   const project = PROJECTS.find((p) => p.id === study.slug);
   return [
+    ...(project ? [{ label: `Video walkthrough (${project.videoLength})`, href: project.video }] : []),
     ...(project ? [{ label: "Live demo", href: project.demo }] : []),
     { label: "GitHub repository", href: study.repo },
     ...(project ? [{ label: "Report (PDF)", href: project.report }] : []),
